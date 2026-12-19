@@ -1,3 +1,4 @@
+using MedPhys.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using static MedPhys.Core.Loc;
 
 namespace MedPhys.Learn
 {
-    public enum BlockKind { Heading, Para, Equation, Key, Example, Bullet, Figure, Warning }
+    public enum BlockKind { Heading, Para, Equation, Key, Example, Bullet, Figure, Warning, Simple }
 
     /// <summary>One piece of lesson content. Text is bilingual; figure names are language-neutral, and so are equations
     /// unless they contain words ("$ tr || en").</summary>
@@ -34,6 +35,10 @@ namespace MedPhys.Learn
         public Topic Topic;
         public string Title => T(Tr, En);
         public string Key => Topic.Id + "." + Id;
+        /// <summary>Plain-language summary lines ("~"), shown first in every lesson.</summary>
+        public List<Block> Summary => Blocks.FindAll(b => b.Kind == BlockKind.Simple);
+        /// <summary>Reading time of the simple view (summary, key points, figures).</summary>
+        public int SimpleMinutes => Math.Max(2, (int)Math.Round(Minutes / 3.0));
     }
 
     public sealed class Topic
@@ -56,6 +61,7 @@ namespace MedPhys.Learn
     /// ## başlık || heading         plain line = paragraph
     /// $ equation (or $ denklem || equation when it contains words)
     /// &gt; key point      ! worked example      * bullet      !! warning
+    /// ~ basit özet || plain-language summary (shown first; the simple view is built from it)
     /// %fig figureName
     /// ? soru || question   + doğru || correct   - yanlış || wrong   = açıklama || explanation
     /// @formula açıklama || label :: equation (or :: denklem || equation)
@@ -155,6 +161,7 @@ namespace MedPhys.Learn
                 else if (c == '!') { var (tr, en) = Pair(line.Substring(1)); b = new Block { Kind = BlockKind.Example, Tr = tr, En = en }; }
                 else if (c == '>') { var (tr, en) = Pair(line.Substring(1)); b = new Block { Kind = BlockKind.Key, Tr = tr, En = en }; }
                 else if (c == '*') { var (tr, en) = Pair(line.Substring(1)); b = new Block { Kind = BlockKind.Bullet, Tr = tr, En = en }; }
+                else if (c == '~') { var (tr, en) = Pair(line.Substring(1)); b = new Block { Kind = BlockKind.Simple, Tr = tr, En = en }; }
                 else { var (tr, en) = Pair(line); b = new Block { Kind = BlockKind.Para, Tr = tr, En = en }; }
                 lesson.Blocks.Add(b);
             }
@@ -164,12 +171,16 @@ namespace MedPhys.Learn
     /// <summary>Learning progress (PlayerPrefs): lessons read, best quiz score per lesson, best exam score.</summary>
     public static class LearnProgress
     {
-        public static bool Read(Lesson l) => PlayerPrefs.GetInt("learn_read_" + l.Key, 0) == 1;
-        public static void MarkRead(Lesson l) { if (!Read(l)) { PlayerPrefs.SetInt("learn_read_" + l.Key, 1); PlayerPrefs.Save(); } }
-        public static int QuizBest(Lesson l) => PlayerPrefs.GetInt("learn_quiz_" + l.Key, -1);
+        public static bool Read(Lesson l) => ProgressPrefs.GetInt("learn_read_" + l.Key, 0) == 1;
+        public static void MarkRead(Lesson l) { if (!Read(l)) { ProgressPrefs.SetInt("learn_read_" + l.Key, 1); ProgressPrefs.Save(); } }
+        public static int QuizBest(Lesson l) => ProgressPrefs.GetInt("learn_quiz_" + l.Key, -1);
         public static bool Mastered(Lesson l) => l.Quiz.Count > 0 && QuizBest(l) >= l.Quiz.Count;
-        public static void SaveQuiz(Lesson l, int correct) { if (correct > QuizBest(l)) { PlayerPrefs.SetInt("learn_quiz_" + l.Key, correct); PlayerPrefs.Save(); } }
-        public static int ExamBest { get => PlayerPrefs.GetInt("learn_exam_best", -1); set { if (value > ExamBest) { PlayerPrefs.SetInt("learn_exam_best", value); PlayerPrefs.Save(); } } }
+        public static void SaveQuiz(Lesson l, int correct) { if (correct > QuizBest(l)) { ProgressPrefs.SetInt("learn_quiz_" + l.Key, correct); ProgressPrefs.Save(); } }
+        public static int ExamBest { get => ProgressPrefs.GetInt("learn_exam_best", -1); set { if (value > ExamBest) { ProgressPrefs.SetInt("learn_exam_best", value); ProgressPrefs.Save(); } } }
+
+        /// <summary>Simple view (on by default): lessons open with the plain summary, key points, figures and the quiz;
+        /// the full text is one tap away. A preference, so "reset progress" leaves it alone.</summary>
+        public static bool SimpleMode { get => ProgressPrefs.GetInt("learn_simple", 1) == 1; set { ProgressPrefs.SetInt("learn_simple", value ? 1 : 0); ProgressPrefs.Save(); } }
 
         /// <summary>0..1: half for reading, half for passing the lesson quiz.</summary>
         public static float Of(Topic t)
@@ -190,9 +201,9 @@ namespace MedPhys.Learn
         public static void ResetAll()
         {
             foreach (var t in Curriculum.Topics)
-                foreach (var l in t.Lessons) { PlayerPrefs.DeleteKey("learn_read_" + l.Key); PlayerPrefs.DeleteKey("learn_quiz_" + l.Key); }
-            PlayerPrefs.DeleteKey("learn_exam_best");
-            PlayerPrefs.Save();
+                foreach (var l in t.Lessons) { ProgressPrefs.DeleteKey("learn_read_" + l.Key); ProgressPrefs.DeleteKey("learn_quiz_" + l.Key); }
+            ProgressPrefs.DeleteKey("learn_exam_best");
+            ProgressPrefs.Save();
         }
     }
 }

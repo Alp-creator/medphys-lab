@@ -9,13 +9,15 @@ using static MedPhys.Core.Loc;
 namespace MedPhys.Modules
 {
     /// <summary>Main menu: a 3D "showroom" of all machines plus module cards.</summary>
-    public sealed class HubModule : ModuleBase
+    public sealed partial class HubModule : ModuleBase
     {
-        public override string Id => "hub";
+        readonly bool showroom;
+        public HubModule(bool showroom = false) { this.showroom = showroom; }
+        public override string Id => showroom ? "room" : "hub";
         public override string Title => "MedPhys Lab";
         protected override bool HasFrame => false;
 
-        struct Entry { public string id, tag, tr, en, dtr, den, model; public int tasks; public float yawOffset; }
+        struct Entry { public string id, tag, tr, en, dtr, den, model; public int tasks; }
 
         static readonly Entry[] Entries =
         {
@@ -35,12 +37,11 @@ namespace MedPhys.Modules
 
         readonly Dictionary<Collider, string> clickMap = new Dictionary<Collider, string>();
         Transform centerpiece;
-        VisualElement hubPanel;
-        bool showAllModules;
+
 
         protected override void Build()
         {
-            if (App.Flag("-mpOnlyUI")) { BuildUI(); return; }
+            if (!showroom) { BuildDashboard(); return; }
             if (!App.Flag("-mpNoRoom")) Env.Room(Root.transform, new Color(0.2f, 0.75f, 1f));
             Debug.Log("[MP] hub room ok");
             float R = 3.9f;
@@ -120,141 +121,16 @@ namespace MedPhys.Modules
 
         void BuildUI()
         {
-            hubPanel?.RemoveFromHierarchy();
-            var panel = new VisualElement();
-            hubPanel = panel;
-            panel.style.position = Position.Absolute;
-            panel.style.left = 28; panel.style.top = 22;
-            panel.style.width = App.SmallScreen ? 860 : (showAllModules ? 1000 : 680);
-            panel.pickingMode = PickingMode.Ignore;
-            App.UIRoot.Add(panel);
-
-            var title = new Label(showAllModules ? T("Laboratuvarları keşfet", "Explore the labs") : "MedPhys Lab");
-            title.AddToClassList("mp-hub-title"); panel.Add(title);
-            var sub = new Label(showAllModules
-                ? T("İstediğin konuyu seçebilirsin. Yeniysen önce kısa başlangıç vakasını dene.",
-                    "Choose any topic. If you are new, try the short starter case first.")
-                : T("Medikal fiziği küçük adımlarla ve gerçek hesaplamalarla keşfet.",
-                    "Explore medical physics in small steps with real calculations."));
-            sub.AddToClassList("mp-hub-sub"); panel.Add(sub);
-
-            if (showAllModules) BuildExplorer(panel);
-            else BuildWelcome(panel);
-            BuildFooter(panel);
-            LabelOccluders.Clear();
-            LabelOccluders.AddRange(panel.Children());
-        }
-
-        void BuildWelcome(VisualElement panel)
-        {
-            var welcome = new VisualElement(); welcome.AddToClassList("mp-hub-welcome"); panel.Add(welcome);
-            var kicker = new Label(T("YENİ BAŞLAYANLAR İÇİN", "FOR FIRST-TIME LEARNERS")); kicker.AddToClassList("mp-hub-kicker"); welcome.Add(kicker);
-            var heading = new Label(T("İlk vakayla başla", "Start with your first case")); heading.AddToClassList("mp-hub-heading"); welcome.Add(heading);
-            var copy = new Label(T("Emir'in çocuk göğüs grafisi vakasında karar ver, sonucu gör ve her adımın nedenini öğren. Tüm teknik ayarlar daha sonra seni bekliyor.",
-                                   "Make decisions in Emir's paediatric chest X-ray case, see the outcome, and learn the reason behind every step. The technical labs will be there when you are ready."));
-            copy.AddToClassList("mp-hub-copy"); welcome.Add(copy);
-            var actions = UIKit.ButtonRow(welcome);
-            UIKit.Button(actions, T("İlk vakayı başlat  →", "Start the first case  →"), () => CasesModule.Launch("emir"), "mp-btn-primary");
-            UIKit.Button(actions, T("Öğrenme Merkezi", "Learning Centre"), () => App.Open("learn"));
-            UIKit.Button(actions, T("Tüm konuları keşfet", "Explore all topics"), () => { showAllModules = true; BuildUI(); });
-
-            var guide = new VisualElement(); guide.AddToClassList("mp-hub-steps"); panel.Add(guide);
-            AddStartStep(guide, "1", T("Vakayı aç", "Open the case"), T("Sana en uygun ilk adımı gösteririz.", "We show you the best first step."));
-            AddStartStep(guide, "2", T("Kararını ver", "Make a choice"), T("Tek seferde yalnızca bir karar alırsın.", "You make just one decision at a time."));
-            AddStartStep(guide, "3", T("Nedenini öğren", "Learn why"), T("Her yanıtın ardından açıklama ve geri bildirim gelir.", "Each answer comes with an explanation and feedback."));
-
-            var hint = new Label(T("İpucu: Arka plandaki cihazları istediğinde tıklayabilirsin; başlangıç için buna ihtiyacın yok.",
-                                   "Tip: You can click a machine in the background whenever you want; you do not need to do that to get started."));
-            hint.AddToClassList("mp-hub-hint"); panel.Add(hint);
-        }
-
-        void AddStartStep(VisualElement parent, string number, string heading, string body)
-        {
-            var step = new VisualElement(); step.AddToClassList("mp-hub-step"); parent.Add(step);
-            var no = new Label(number); no.AddToClassList("mp-hub-step-no"); step.Add(no);
-            var title = new Label(heading); title.AddToClassList("mp-hub-step-title"); step.Add(title);
-            var copy = new Label(body); copy.AddToClassList("mp-hub-step-copy"); step.Add(copy);
-        }
-
-        void BuildExplorer(VisualElement panel)
-        {
-            var nav = new VisualElement(); nav.AddToClassList("mp-hub-nav"); panel.Add(nav);
-            UIKit.Button(nav, T("← Basit ana menü", "← Simple home"), () => { showAllModules = false; BuildUI(); }, "mp-btn-primary");
-            UIKit.Button(nav, T("İlk vakayı başlat", "Start the first case"), () => CasesModule.Launch("emir"));
-
-            var cards = new VisualElement(); cards.AddToClassList("mp-cards"); panel.Add(cards);
-            AddCasesCard(cards);
-            AddLearnCard(cards);
-            foreach (var e in Entries) AddModuleCard(cards, e);
-        }
-
-        void AddLearnCard(VisualElement cards)
-        {
-            var topics = MedPhys.Learn.Curriculum.Topics;
-            int lessons = 0;
-            foreach (var tp in topics) lessons += tp.Lessons.Count;
-            var c = new Button(() => App.Open("learn"));
-            c.AddToClassList("mp-card"); c.AddToClassList("mp-card-wide");
-            if (App.SmallScreen) { c.style.width = 544; c.style.height = 150; }
-            var ic = new Label("Aa"); ic.AddToClassList("mp-card-icon"); c.Add(ic);
-            var t = new Label(T("Öğrenme Merkezi — " + topics.Count + " konu, " + lessons + " ders", "Learning Centre — " + topics.Count + " topics, " + lessons + " lessons"));
-            t.AddToClassList("mp-card-title"); c.Add(t);
-            var d = new Label(T("Atomdan radyoterapiye adım adım dersler, etkileşimli grafikler, çözümlü örnekler, kısa sınavlar ve deneme sınavı.",
-                                "Step-by-step lessons from the atom to radiotherapy, interactive figures, worked examples, quizzes and a practice exam."));
-            d.AddToClassList("mp-card-text"); c.Add(d);
-            var b = new Label("%" + Mathf.RoundToInt(MedPhys.Learn.LearnProgress.Overall() * 100)); b.AddToClassList("mp-card-badge"); c.Add(b);
-            cards.Add(c);
-        }
-
-        void AddCasesCard(VisualElement cards)
-        {
-            int stars = 0, n = MedPhys.Cases.CaseLibrary.All.Count;
-            foreach (var d in MedPhys.Cases.CaseLibrary.All) stars += d.BestStars;
-            var c = new Button(() => App.Open("cases"));
-            c.AddToClassList("mp-card"); c.AddToClassList("mp-card-wide");
-            if (App.SmallScreen) { c.style.width = 544; c.style.height = 150; }
-            var ic = new Label("★"); ic.AddToClassList("mp-card-icon"); c.Add(ic);
-            var t = new Label(T("Klinik Vakalar — " + n + " hasta bekliyor", "Clinical Cases — " + n + " patients waiting")); t.AddToClassList("mp-card-title"); c.Add(t);
-            var d2 = new Label(T("Gerçek hastalar, gerçek kararlar: çocuk göğüs grafisi, gebe hastada BT, obez hasta, prostat RT, cilt kanseri, PET ve MR güvenliği.",
-                                 "Real patients, real decisions: paediatric chest X-ray, CT in pregnancy, a large patient, prostate RT, skin cancer, PET and MR safety."));
-            d2.AddToClassList("mp-card-text"); c.Add(d2);
-            var b = new Label("★ " + stars + "/" + n * 3); b.AddToClassList("mp-card-badge"); c.Add(b);
-            cards.Add(c);
-        }
-
-        void AddModuleCard(VisualElement cards, Entry e)
-        {
-            var c = new Button(() => App.Open(e.id));
-            c.AddToClassList("mp-card");
-            if (App.SmallScreen) { c.style.width = 265; c.style.height = 150; }
-            var ic = new Label(e.tag); ic.AddToClassList("mp-card-icon"); c.Add(ic);
-            var t = new Label(T(e.tr, e.en)); t.AddToClassList("mp-card-title"); c.Add(t);
-            var d = new Label(T(e.dtr, e.den)); d.AddToClassList("mp-card-text"); c.Add(d);
-            int done = Progress.Count(e.id);
-            var b = new Label(done + "/" + e.tasks); b.AddToClassList("mp-card-badge");
-            if (done == 0) b.style.color = new Color(0.55f, 0.62f, 0.7f);
-            c.Add(b);
-            cards.Add(c);
-        }
-
-        void BuildFooter(VisualElement panel)
-        {
-            var row = new VisualElement(); row.AddToClassList("mp-hub-footer"); panel.Add(row);
-            UIKit.Button(row, T("Dil", "Language") + ": " + Loc.Current.Native, LanguagePicker.Open);
-            UIKit.Button(row, T("Yazıyı büyüt", "Larger text") + ": " + Mathf.RoundToInt(PlayerPrefs.GetFloat("ui_scale", 1f) * 100) + "%", () =>
-            {
-                float s = PlayerPrefs.GetFloat("ui_scale", 1f);
-                s = s >= 1.29f ? 0.8f : s + 0.1f;
-                App.SetUiScale(s);
-                BuildUI();
-            });
-            if (showAllModules)
-            {
-                UIKit.Button(row, T("Hakkında", "About"), OpenLearn);
-                UIKit.Button(row, T("İlerlemeyi sıfırla", "Reset progress"), ConfirmResetProgress, "mp-btn-danger");
-            }
-            var credit = new Label(T("Geliştirici", "Developer") + ": " + Author + "  •  " + RepoUrl);
-            credit.AddToClassList("mp-hub-credit"); panel.Add(credit);
+            var bar = new VisualElement();
+            bar.AddToClassList("mp-topbar");
+            UIKit.Button(bar, "←  " + T("Ana sayfa", "Home"), () => App.Open("hub"));
+            var title = new Label(T("Bir cihaza dokunarak laboratuvarı aç.", "Tap a machine to open its lab."));
+            title.AddToClassList("mp-title");
+            bar.Add(title);
+            bar.Add(new VisualElement { style = { flexGrow = 1 } });
+            UIKit.Button(bar, T("Tüm cihazlar", "All devices"), DeviceList, "mp-btn-primary");
+            App.UIRoot.Add(bar);
+            LabelOccluders.Add(bar);
         }
 
         const string Author = "Alp-creator";
@@ -262,19 +138,19 @@ namespace MedPhys.Modules
 
         void ConfirmResetProgress()
         {
-            var overlay = new VisualElement(); overlay.AddToClassList("mp-modal-bg");
+            overlay = new VisualElement(); overlay.AddToClassList("mp-modal-bg");
             var box = new VisualElement(); box.AddToClassList("mp-modal"); box.AddToClassList("mp-confirm");
             var title = new Label(T("İlerlemeyi sıfırlamak istiyor musun?", "Reset all progress?")); title.AddToClassList("mp-modal-title"); box.Add(title);
-            UIKit.P(box, T("Tamamlanan görevler, vaka yıldızları ve ders ilerlemesi silinir. Bu işlem geri alınamaz.",
-                            "Completed tasks, case stars and lesson progress will be deleted. This cannot be undone."));
+            UIKit.P(box, T("Görevler, vaka yıldızları, ders ilerlemesi ve ödüller silinir. Bu işlem geri alınamaz.",
+                            "Completed tasks, case stars, lesson progress and rewards will be deleted. This cannot be undone."));
             var row = UIKit.ButtonRow(box);
-            UIKit.Button(row, T("Vazgeç", "Cancel"), () => overlay.RemoveFromHierarchy());
+            UIKit.Button(row, T("Vazgeç", "Cancel"), Close);
             UIKit.Button(row, T("İlerlemeyi sıfırla", "Reset progress"), () =>
             {
                 Progress.ResetAll();
                 MedPhys.Cases.CaseLibrary.ClearProgress();
                 MedPhys.Learn.LearnProgress.ResetAll();
-                overlay.RemoveFromHierarchy();
+                Close();
                 App.Open("hub");
             }, "mp-btn-danger");
             overlay.Add(box);

@@ -1,3 +1,4 @@
+using MedPhys.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -168,13 +169,13 @@ namespace MedPhys.Cases
         public string Complaint => T(ComplaintTr, ComplaintEn);
         public int MaxPoints { get { int m = 0; foreach (var s in Steps) m += s.Max; return m; } }
 
-        public int BestStars => PlayerPrefs.GetInt("case_stars_" + Id, 0);
-        public int BestPct => PlayerPrefs.GetInt("case_pct_" + Id, -1);
+        public int BestStars => ProgressPrefs.GetInt("case_stars_" + Id, 0);
+        public int BestPct => ProgressPrefs.GetInt("case_pct_" + Id, -1);
         public void SaveBest(int stars, int pct)
         {
-            if (stars > BestStars) PlayerPrefs.SetInt("case_stars_" + Id, stars);
-            if (pct > BestPct) PlayerPrefs.SetInt("case_pct_" + Id, pct);
-            PlayerPrefs.Save();
+            if (stars > BestStars) ProgressPrefs.SetInt("case_stars_" + Id, stars);
+            if (pct > BestPct) ProgressPrefs.SetInt("case_pct_" + Id, pct);
+            ProgressPrefs.Save();
         }
     }
 

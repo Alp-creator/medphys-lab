@@ -12,6 +12,8 @@
 @term Kümülatif aktivite Ã || Cumulated activity Ã :: Bir organdaki toplam bozunma sayısı (aktivitenin zaman integrali). || The total number of decays in an organ (time integral of activity).
 
 @lesson decay | Radyoaktif bozunma | Radioactive decay | 9
+~ Radyoaktif bir çekirdek kararsızdır ve rastgele bir anda bozunarak radyasyon yayar. Tek bir atomun ne zaman bozunacağı bilinemez, ama çok sayıda atomun yarısı her yarı ömürde bozunur. || A radioactive nucleus is unstable and decays at a random moment, emitting radiation. You cannot predict when a single atom will decay, but half of a large number of atoms decays in every half-life.
+~ Örnek: Tc-99m'in yarı ömrü 6 saattir; 800 MBq'lik bir doz 6 saat sonra 400, 12 saat sonra 200 MBq olur. Vücut maddeyi ayrıca dışarı attığı için etkin yarı ömür daha kısadır. || Example: Tc-99m has a 6-hour half-life; an 800 MBq dose becomes 400 MBq after 6 hours and 200 MBq after 12. The body also excretes it, so the effective half-life is shorter.
 ## Bozunma yasası || The decay law
 Kararsız bir çekirdeğin birim zamanda bozunma olasılığı sabittir (λ). Aktivite A = λN, bozunma hızıdır ve üstel azalır: || An unstable nucleus has a constant probability per unit time of decaying (λ). The activity A = λN is the decay rate and falls exponentially:
 $ A(t) = A₀ · e^(−λt)        T½ = ln2 / λ        τ = 1/λ = 1.44·T½
@@ -38,6 +40,8 @@ $ 1/T_eff = 1/T_fiz + 1/T_biyo || 1/T_eff = 1/T_phys + 1/T_biol
 = Pozitron bir elektronla yok olur ve zıt yönlü iki 511 keV foton oluşur; PET bunları koinsidansta algılar. || The positron annihilates with an electron into two opposite 511 keV photons, which PET detects in coincidence.
 
 @lesson production | Radyonüklid üretimi ve jeneratör | Radionuclide production and the generator | 9
+~ Tıpta kullanılan radyonüklidler reaktörde, siklotronda ya da jeneratörde üretilir. PET'teki F-18 siklotrondan gelir; Tc-99m ise hastanedeki küçük bir jeneratörden her gün "sağılır". || Medical radionuclides are made in reactors, cyclotrons or generators. The F-18 used in PET comes from a cyclotron; Tc-99m is "milked" every day from a small generator in the hospital.
+~ Jeneratörde uzun ömürlü Mo-99 (66 saat), kısa ömürlü Tc-99m'e (6 saat) bozunur; böylece yaklaşık bir hafta boyunca taze Tc-99m elde edilir. Her sağımda Mo-99 sızıntısı kontrol edilir. || Inside the generator long-lived Mo-99 (66 h) decays into short-lived Tc-99m (6 h), providing fresh Tc-99m for about a week. Every elution is checked for Mo-99 breakthrough.
 ## Nereden gelirler? || Where do they come from?
 * <b>Reaktör:</b> nötron yakalama (n,γ) veya fisyon. Mo-99 (Tc-99m'in ana çekirdeği) ve I-131 çoğunlukla U-235 fisyonundan elde edilir. || <b>Reactor:</b> neutron capture (n,γ) or fission; Mo-99 (Tc-99m's parent) and I-131 mostly come from U-235 fission.
 * <b>Siklotron:</b> proton bombardımanı. F-18, ¹⁸O(p,n)¹⁸F reaksiyonuyla zenginleştirilmiş sudan üretilir. T½ = 110 dakika olduğu için bölgesel siklotronlardan dağıtılır. || <b>Cyclotron:</b> proton bombardment; F-18 is made from enriched water by ¹⁸O(p,n)¹⁸F. With T½ = 110 min it is distributed from regional cyclotrons.
@@ -58,6 +62,8 @@ Mo-99 (T½ 66 saat) alümina kolona bağlıdır. Bozunmalarının ~%88'i Tc-99m'
 = Zenginleştirilmiş H₂¹⁸O hedefi protonlarla bombardıman edilir; ardından FDG sentezi yapılır. || An enriched H₂¹⁸O target is bombarded with protons, followed by FDG synthesis.
 
 @lesson gamma | Gama kamera ve SPECT | The gamma camera and SPECT | 10
+~ Gama kamera, hastaya verilen radyoaktif izleyiciden çıkan fotonları yakalayarak bir organın nasıl çalıştığını gösterir: röntgen yapıyı, nükleer tıp ise işlevi görüntüler. || A gamma camera catches the photons coming from a radioactive tracer given to the patient and shows how an organ works: X-rays image structure, nuclear medicine images function.
+~ Kurşun kolimatör yalnızca belirli bir yönden gelen fotonları geçirir; delikler daraldıkça görüntü keskinleşir ama sayım azalır. SPECT, kamerayı hastanın çevresinde döndürerek 3B görüntü elde eder. || A lead collimator lets through only photons coming from one direction; narrower holes give a sharper image but fewer counts. SPECT rotates the camera around the patient to build a 3D image.
 ## Anger kamerası || The Anger camera
 Gama kamera; kolimatör, büyük bir NaI(Tl) kristal, fotoçoğaltıcı tüpler (PMT) ve konum/enerji elektroniğinden oluşur. Kristalde soğurulan foton ışık parlaması üretir. PMT sinyallerinin ağırlıklı ortalaması olayın konumunu (Anger mantığı), toplamı ise enerjisini verir. || A gamma camera consists of a collimator, a large NaI(Tl) crystal, photomultiplier tubes (PMTs) and position/energy electronics. A photon absorbed in the crystal produces a flash of light; the weighted average of the PMT signals gives the event position (Anger logic), and their sum gives its energy.
 ## Kolimatör: duyarlılık ve çözünürlük || The collimator: sensitivity versus resolution
@@ -80,6 +86,8 @@ SPECT, kameranın hasta etrafında döndürülmesiyle elde edilen projeksiyonlar
 
 @lesson pet | PET | PET | 11
 @case zeynep
+~ PET'te pozitron yayan bir izleyici (çoğunlukla F-18 FDG) kullanılır. Pozitron bir elektronla yok olur ve zıt yönlere giden iki 511 keV foton doğar; ikisi aynı anda yakalanınca olayın bu çizgi üzerinde olduğu anlaşılır. || PET uses a positron-emitting tracer (usually F-18 FDG). The positron annihilates with an electron, creating two 511 keV photons flying in opposite directions; detecting both at the same moment places the event on that line.
+~ FDG şeker gibi davrandığı için çok glikoz tüketen tümörler parlak görünür. SUV, tutulumu verilen aktiviteye ve hastanın kilosuna göre normalleştiren basit bir sayıdır. || Because FDG behaves like sugar, glucose-hungry tumours light up. SUV is a simple number that normalises the uptake to the injected activity and the patient's weight.
 ## Koinsidans algılama || Coincidence detection
 Pozitron dokuda ~1 mm yol aldıktan sonra bir elektronla yok olur ve neredeyse zıt yönlü iki 511 keV foton oluşur. Halka biçimli dedektörler (LYSO, BGO) iki fotonu birkaç nanosaniyelik bir koinsidans penceresi içinde algılarsa, olay iki dedektör arasındaki yanıt hattı (LOR) üzerindedir. Kolimatör gerekmez; duyarlılık gama kameradan çok yüksektir. || The positron travels ~1 mm in tissue and annihilates with an electron into two nearly opposite 511 keV photons. If ring detectors (LYSO, BGO) catch both within a coincidence window of a few nanoseconds, the event lies on the line of response (LOR) between them. No collimator is needed, so sensitivity is far higher than a gamma camera's.
 * <b>Gerçek, saçılmış ve rastgele koinsidanslar:</b> rastgele oranı aktivitenin karesiyle artar (gecikmeli pencereyle düzeltilir); saçılma model tabanlı düzeltilir. || <b>True, scattered and random coincidences:</b> randoms grow with the square of activity (corrected with a delayed window); scatter is corrected by modelling.
@@ -102,6 +110,8 @@ SUV, tümörün FDG tutulumunu hastadan bağımsız karşılaştırmak için kul
 = R = 2τ·S₁·S₂: her iki tekil sayım hızı aktiviteyle arttığından rastgeleler A² ile artar. Aşırı aktivite bu yüzden görüntüyü iyileştirmez. || R = 2τ·S₁·S₂: both singles rates rise with activity, so randoms grow as A² — one reason excess activity does not improve the image.
 
 @lesson internal | İç dozimetri ve hasta güvenliği | Internal dosimetry and patient safety | 10
+~ İç dozimetri, vücuda giren radyofarmasötiğin organlara ne kadar doz verdiğini hesaplar: kaynak organda kaç bozunma oldu ve bu enerjinin ne kadarı hedef organda soğuruldu (MIRD yöntemi). || Internal dosimetry works out the dose a radiopharmaceutical gives to the organs: how many decays happened in the source organ and how much of that energy was absorbed in the target organ (the MIRD method).
+~ Pratikte: bol su içip sık idrara çıkmak hastanın dozunu azaltır; emziren anneler ve aile bireyleri için mesafe ve süre önerileri verilir. || In practice: drinking plenty and voiding often lowers the patient's dose, and breastfeeding mothers and family members get advice on distance and time.
 ## MIRD yöntemi || The MIRD method
 İç ışınlamada doz, kaynak organdaki toplam bozunma sayısı (kümülatif aktivite Ã) ile hedef organa düşen enerjiyi veren S değerinin çarpımıdır: || In internal exposure the dose is the total number of decays in the source organ (cumulated activity Ã) times the S value that gives the energy reaching the target organ:
 $ D(hedef) = Σ_kaynak Ã(kaynak) · S(hedef ← kaynak)        Ã = ∫ A(t) dt ≈ 1.44 · A₀ · T_eff || D(target) = Σ_source Ã(source) · S(target ← source)        Ã = ∫ A(t) dt ≈ 1.44 · A₀ · T_eff

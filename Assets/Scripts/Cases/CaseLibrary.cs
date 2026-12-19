@@ -1,3 +1,4 @@
+using MedPhys.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,8 +27,8 @@ namespace MedPhys.Cases
         /// <summary>Forgets the best stars / scores of every case.</summary>
         public static void ClearProgress()
         {
-            foreach (var c in All) { PlayerPrefs.DeleteKey("case_stars_" + c.Id); PlayerPrefs.DeleteKey("case_pct_" + c.Id); }
-            PlayerPrefs.Save();
+            foreach (var c in All) { ProgressPrefs.DeleteKey("case_stars_" + c.Id); ProgressPrefs.DeleteKey("case_pct_" + c.Id); }
+            ProgressPrefs.Save();
         }
         public static void Reset() { all = null; }   // rebuild after a language change
 

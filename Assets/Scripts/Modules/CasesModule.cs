@@ -668,7 +668,7 @@ namespace MedPhys.Modules
             if (r != null)
             {
                 fb.AddToClassList(r.G == Grade.Good ? "mp-fb-good" : r.G == Grade.Ok ? "mp-fb-ok" : "mp-fb-bad");
-                var h = new Label((r.G == Grade.Good ? T("✓ Çok iyi", "✓ Excellent") : r.G == Grade.Ok ? T("≈ Kısmen doğru", "≈ Partly right") : T("✗ Hatalı", "✗ Wrong")) + "   +" + r.Points + " / " + r.Max);
+                var h = new Label((r.G == Grade.Good ? T("✓ Çok iyi", "✓ Excellent") : r.G == Grade.Ok ? T("≈ Kısmen doğru", "≈ Partly right") : T("Bu adımı yeniden düşün", "Revisit this step")) + "   +" + r.Points + " / " + r.Max);
                 h.AddToClassList("mp-fb-title");
                 fb.Add(h);
                 foreach (var line in r.Lines) { var l = new Label("• " + line); l.AddToClassList("mp-learn"); l.enableRichText = true; l.style.fontSize = 15; fb.Add(l); }
@@ -680,7 +680,7 @@ namespace MedPhys.Modules
             bool last = run.Index >= run.Def.Steps.Count - 1;
             UIKit.Button(row, last ? T("DEĞERLENDİRMEYİ GÖR  →", "SEE DEBRIEF  →") : T("DEVAM  →", "CONTINUE  →"), Next, "mp-btn-primary");
             RefreshStatus();
-            fb.schedule.Execute(() => RightScroll.ScrollTo(row)).ExecuteLater(60);
+            fb.schedule.Execute(() => RightScroll.ScrollTo(fb)).ExecuteLater(60);
             if (r != null) App.Toast((r.G == Grade.Good ? "✓ " : r.G == Grade.Ok ? "≈ " : "✗ ") + st.Title + "  +" + r.Points, 2.2f);
         }
 
@@ -695,6 +695,7 @@ namespace MedPhys.Modules
         {
             var def = run.Def;
             int pct = run.Percent, stars = run.Stars;
+            int earned = Mathf.Max(0, stars - def.BestStars) * Learn.Rewards.CaseStarXp;
             def.SaveBest(stars, pct);
             float secs = Time.realtimeSinceStartup - run.StartTime;
             debrief = new VisualElement(); debrief.AddToClassList("mp-modal-bg");
@@ -703,11 +704,23 @@ namespace MedPhys.Modules
             box.Add(t);
             var sv = new ScrollView(ScrollViewMode.Vertical); sv.style.flexGrow = 1;
             var c = sv.contentContainer;
-            var st = new Label(Stars(stars)); st.AddToClassList("mp-bigstars"); c.Add(st);
-            string verdict = stars == 3 ? T("Mükemmel — tam bir medikal fizikçi gibi!", "Excellent — a true medical physicist!")
-                           : stars == 2 ? T("İyi iş — birkaç noktayı geliştirebilirsin.", "Good work — a few points to improve.")
-                           : stars == 1 ? T("Geçti — geri bildirimleri dikkatle oku.", "Passed — read the feedback carefully.")
-                           : T("Tekrar dene — açıklamalar sana yol gösterecek.", "Try again — the explanations will guide you.");
+            var st = new Label(Stars(stars) + (earned > 0 ? "   +" + earned + " XP" : "")); st.AddToClassList("mp-bigstars"); c.Add(st);
+            if (earned > 0) RewardBurst.Play(st);
+            string verdict = stars == 3 ? T("Üç yıldız kazandın. Sıradaki vakaya hazırsın.", "Three stars. You’re ready for the next case.")
+                           : T("Tekrar denemeden önce bu adımı gözden geçir.", "Review this step before you try again.");
+            if (stars < 3)
+            {
+                int focus = 0;
+                float weakest = 1;
+                for (int i = 0; i < run.Results.Count; i++)
+                {
+                    var result = run.Results[i];
+                    float fraction = result.Points / (float)Mathf.Max(1, result.Max);
+                    if (fraction < weakest) { focus = i; weakest = fraction; }
+                }
+                if (run.Results.Count > 0)
+                    verdict = T("Önce şu adımı gözden geçir → ", "Review this step first → ") + def.Steps[focus].Title;
+            }
             var vl = new Label(Pct(pct) + "  •  " + verdict); vl.AddToClassList("mp-verdict"); c.Add(vl);
             var sum = UIKit.Section(c, T("Özet", "Summary"));
             UIKit.KV(sum, T("Hasta", "Patient"), def.P.Name + " (" + def.P.AgeSex + ")");

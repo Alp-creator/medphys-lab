@@ -11,7 +11,7 @@ namespace MedPhys.Core
         public static void Load()
         {
             done.Clear();
-            var s = PlayerPrefs.GetString("mp_done", "");
+            var s = ProgressPrefs.GetString("mp_done", "");
             foreach (var k in s.Split('|')) if (k.Length > 0) done.Add(k);
         }
 
@@ -21,8 +21,8 @@ namespace MedPhys.Core
         public static bool Complete(string module, string task)
         {
             if (!done.Add(module + "." + task)) return false;
-            PlayerPrefs.SetString("mp_done", string.Join("|", done));
-            PlayerPrefs.Save();
+            ProgressPrefs.SetString("mp_done", string.Join("|", done));
+            ProgressPrefs.Save();
             return true;
         }
 
@@ -36,7 +36,7 @@ namespace MedPhys.Core
         public static void ResetAll()
         {
             done.Clear();
-            PlayerPrefs.DeleteKey("mp_done");
+            ProgressPrefs.DeleteKey("mp_done");
         }
     }
 }

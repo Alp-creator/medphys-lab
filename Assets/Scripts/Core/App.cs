@@ -63,6 +63,7 @@ namespace MedPhys.Core
             Debug.Log("[MP] ui ok");
 
             registry["hub"] = () => new HubModule();
+            registry["room"] = () => new HubModule(true);
             registry["xray"] = () => new XRayModule();
             registry["ct"] = () => new CTModule();
             registry["therapy"] = () => new TherapyModule();
@@ -71,6 +72,7 @@ namespace MedPhys.Core
             registry["protection"] = () => new ProtectionModule();
             registry["cases"] = () => new CasesModule();
             registry["learn"] = () => new LearnModule();
+            registry["physics"] = () => new PhysicsLabModule();
 
             ApplyLanguage();
             Loc.Changed += () => { ApplyLanguage(); Open(currentId ?? "hub"); };

@@ -13,6 +13,8 @@
 @term SAR || SAR :: Özgül soğurma hızı: RF enerjisinin dokuda ısıya dönüşme hızı (W/kg). || Specific absorption rate: how fast RF energy is turned into heat in tissue (W/kg).
 
 @lesson nmr | Spin, Larmor frekansı ve manyetizasyon | Spin, the Larmor frequency and magnetisation | 9
+~ Vücuttaki hidrojen çekirdekleri (protonlar) minik mıknatıslar gibidir. Güçlü bir manyetik alanda alana yönelirler ve Larmor frekansında (1.5 T'de ≈ 64 MHz) bir topaç gibi yalpalarlar (presesyon). || The hydrogen nuclei (protons) in the body behave like tiny magnets. In a strong magnetic field they line up with it and wobble like spinning tops at the Larmor frequency (≈ 64 MHz at 1.5 T).
+~ Tam bu frekansta bir radyo dalgası (RF puls) gönderilince protonlar "devrilir"; puls bitip geri dönerken yaydıkları sinyal MR görüntüsünü oluşturur. İyonlaştırıcı radyasyon kullanılmaz. || A radio wave (RF pulse) at exactly that frequency "tips" the protons over; the signal they give out as they return forms the MR image. No ionising radiation is used.
 ## Manyetik alanda protonlar || Protons in a magnetic field
 Hidrojen çekirdeği (proton) küçük bir mıknatıs gibi davranır. Güçlü B₀ alanında protonlar alanla paralel ya da antiparalel hizalanır ve alan etrafında Larmor frekansıyla presesyon yapar: || The hydrogen nucleus (proton) behaves like a tiny magnet. In a strong field B₀ protons align parallel or antiparallel and precess around the field at the Larmor frequency:
 $ f = γ̄ · B₀        γ̄ = 42.58 MHz/T  →  1.5 T: 63.9 MHz,  3 T: 127.7 MHz
@@ -31,6 +33,8 @@ Larmor frekansındaki bir RF darbesi M'yi B₀'dan uzaklaştırır (90° darbe M
 = M₀ ~ B₀'dır, SNR yaklaşık B₀ ile artar. Ancak SAR ~B₀² ile artar ve T1'ler uzar. || M₀ ~ B₀ and SNR rises roughly with B₀, but SAR rises as ~B₀² and T1s lengthen.
 
 @lesson relax | Gevşeme: T1, T2 ve T2* | Relaxation: T1, T2 and T2* | 10
+~ RF puls bittikten sonra protonlar iki ayrı süreçle dinlenir: T1, manyetizasyonun alan yönünde geri kazanılması; T2 ise sinyalin yan yönde sönmesidir. Her dokunun kendine özgü T1 ve T2 süreleri vardır. || After the RF pulse the protons relax by two separate processes: T1 is the recovery of magnetisation along the field, T2 the fading of the signal sideways. Every tissue has its own T1 and T2.
+~ MR kontrastının sırrı budur: yağ hızlı dinlenir (kısa T1), su ve beyin omurilik sıvısı yavaş (uzun T1 ve T2). Ödem ve tümör çoğu zaman su ekleyerek her iki süreyi de uzatır. || That is the secret of MR contrast: fat relaxes quickly (short T1), water and cerebrospinal fluid slowly (long T1 and T2). Oedema and tumour usually add water and lengthen both.
 ## T1: boylamsal geri kazanım || T1: longitudinal recovery
 RF darbesinden sonra boylamsal manyetizasyon, spinlerin enerjiyi çevreye (latise) vermesiyle geri kazanılır. Bu yüzden T1'e spin–latis gevşemesi denir. Yağın T1'i kısa (1.5 T'da ~260 ms), sıvının uzundur (BOS ~4000 ms). T1, B₀ arttıkça uzar. || After an RF pulse the longitudinal magnetisation recovers as the spins give energy to their surroundings (the lattice) — spin-lattice relaxation, T1. Fat has a short T1 (~260 ms at 1.5 T), fluid a long one (CSF ~4000 ms); T1 lengthens as B₀ rises.
 $ Mz(t) = M₀ · (1 − e^(−t/T1))
@@ -51,6 +55,8 @@ $ Mxy(t) = M₀ · e^(−t/T2)        T2* < T2 ≤ T1
 = 180° darbe faz sırasını tersine çevirir; sabit homojensizlikler TE'de yeniden odaklanır. Rastgele spin–spin etkileşimleri (T2) ise geri alınamaz. || The 180° pulse reverses the phase order so static inhomogeneities refocus at TE; random spin-spin interactions (T2) cannot be undone.
 
 @lesson contrast | Sekanslar ve kontrast | Sequences and contrast | 11
+~ TR (tekrar süresi) ve TE (eko süresi) ayarlanarak görüntünün neyi vurgulayacağı seçilir: kısa TR + kısa TE → T1 ağırlıklı (yağ parlak), uzun TR + uzun TE → T2 ağırlıklı (su parlak). || Setting TR (repetition time) and TE (echo time) chooses what the image highlights: short TR + short TE → T1-weighted (fat bright), long TR + long TE → T2-weighted (water bright).
+~ FLAIR sıvıyı, STIR ve yağ baskılama yağı karartır; gadolinyumlu kontrast madde T1'i kısaltarak damarları ve lezyonları parlatır. || FLAIR darkens fluid, STIR and fat saturation darken fat, and gadolinium contrast shortens T1 so that vessels and lesions turn bright.
 ## TR ve TE ile ağırlık seçimi || Choosing the weighting with TR and TE
 Spin eko sinyali hem T1 hem T2 terimlerini içerir: || The spin-echo signal contains both T1 and T2 terms:
 $ S = PD · (1 − e^(−TR/T1)) · e^(−TE/T2)
@@ -79,6 +85,8 @@ Gradyan eko sekansları 180° darbe kullanmaz. Bu yüzden hızlıdırlar ama T2*
 = Gd³⁺'nın eşleşmemiş elektronları gevşemeyi hızlandırır; T1 ağırlıklı görüntüde tutulum parlak görünür. || Gd³⁺'s unpaired electrons speed up relaxation, so enhancement appears bright on T1-weighted images.
 
 @lesson encoding | Uzaysal kodlama ve k-uzayı | Spatial encoding and k-space | 11
+~ MR, sinyalin nereden geldiğini gradyan bobinleriyle bulur: alan konuma göre biraz değiştirilince her noktanın frekansı ve fazı farklı olur. Ham veri k-uzayında toplanır ve Fourier dönüşümüyle görüntüye çevrilir. || MRI finds where the signal comes from using gradient coils: varying the field slightly with position gives every point its own frequency and phase. The raw data fill k-space, and a Fourier transform turns them into the image.
+~ k-uzayının merkezi kontrastı, kenarları ince ayrıntıları taşır. Hareket, katlanma (aliasing) ve kimyasal kayma en sık görülen artefaktlardır. || The centre of k-space carries the contrast and its edges the fine detail. Motion, aliasing (wrap-around) and chemical shift are the most common artefacts.
 ## Gradyanlarla konum bilgisi || Position from gradients
 Gradyan bobinleri B₀'a konumla doğrusal değişen küçük bir alan ekler. Böylece Larmor frekansı konuma bağlı olur. || Gradient coils add a small field that varies linearly with position, making the Larmor frequency position-dependent:
 * <b>Kesit seçimi:</b> RF darbesi sırasında uygulanan gradyan; dar bantlı darbe yalnızca bir kesiti uyarır. || <b>Slice selection:</b> a gradient during the RF pulse, so a narrow-band pulse excites only one slice.
@@ -107,6 +115,8 @@ $ Çekim süresi T = TR × N_faz × NEX / ETL || Scan time T = TR × N_phase × 
 
 @lesson safety | MR güvenliği | MR safety | 10
 @case can
+~ MR'da üç alan üç risk demektir: güçlü statik alan metal nesneleri mermi gibi çeker, RF alanı dokuyu ısıtır (SAR), hızla değişen gradyanlar sinirleri uyarabilir ve çok gürültü yapar. || In MRI three fields mean three risks: the strong static field pulls metal objects in like projectiles, the RF field heats tissue (SAR), and rapidly switching gradients can stimulate nerves and are very loud.
+~ Bu yüzden her hasta ve çalışan içeri girmeden sorgulanır, odaya erişim bölgelerle denetlenir ve implantlar "MR güvenli / koşullu / güvensiz" olarak sınıflandırılır. || That is why every patient and staff member is screened before entering, access is controlled by zones, and implants are labelled "MR safe / conditional / unsafe".
 ## Üç alan, üç risk || Three fields, three risks
 * <b>Statik alan (B₀):</b> ferromanyetik cisimler füze gibi çekilir. Çekim kuvveti B·dB/dz ile orantılıdır ve tünel girişinde en büyüktür. Süperiletken mıknatıs her zaman açıktır. Bazı implantlar (eski kalp pilleri, anevrizma klipsleri) kontrendikedir. || <b>Static field (B₀):</b> ferromagnetic objects become projectiles. The pull scales with B·dB/dz and peaks at the bore entrance. A superconducting magnet is always on. Some implants (older pacemakers, aneurysm clips) are contraindicated.
 * <b>Gradyanlar (dB/dt):</b> periferik sinir uyarımı ve yüksek akustik gürültü (> 100 dB). 99 dB(A) üzerinde kulak koruması zorunludur. || <b>Gradients (dB/dt):</b> peripheral nerve stimulation and loud acoustic noise (> 100 dB); hearing protection is mandatory above 99 dB(A).

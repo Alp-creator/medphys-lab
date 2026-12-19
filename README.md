@@ -2,13 +2,11 @@
 
 **Developed by / Geliştiren: [Alp-creator](https://github.com/Alp-creator)**
 
-**EN:** Learn medical physics by playing with real physics: a learning centre with 36 lessons, a waiting room of
-clinical cases and six interactive 3D labs (X-ray, CT, radiotherapy, nuclear medicine/PET, MRI, radiation protection),
-all driven by physically based models and NIST reference data. Unity 6 (URP) — Windows and Android — 30 languages.
+Choose a lesson, try a physics experiment or explore six interactive 3D labs. MedPhys Lab 1.2 runs offline
+on Windows and Android. The learning path includes 36 lessons, 88 quiz questions and seven simulated clinical cases.
 
-**TR:** Gerçek fizikle oynayarak medikal fizik öğren: 36 derslik öğrenme merkezi, klinik vakalarla dolu bir bekleme
-salonu ve altı etkileşimli 3B laboratuvar (röntgen, BT, radyoterapi, nükleer tıp/PET, MR, radyasyondan korunma).
-Hepsi fiziksel modellere ve NIST referans verilerine dayanır. Unity 6 (URP) — Windows ve Android — 30 dil.
+MedPhys Lab 1.2 ile derslere, deneylere ve altı etkileşimli 3B laboratuvara ana ekrandan ulaşabilirsin.
+Windows ve Android'de çevrimdışı çalışan uygulamada 36 ders, 88 test sorusu ve yedi örnek klinik vaka var.
 
 ![Hub](docs/images/hub.png)
 
@@ -27,13 +25,31 @@ Türkçe · English · Deutsch · Français · Español · Português · Italian
 Magyar · Svenska · Dansk · Norsk · Suomi · Ελληνικά · Русский · Українська · Azərbaycanca · Bahasa Indonesia ·
 Tiếng Việt · العربية · فارسی · हिन्दी · বাংলা · ไทย · 简体中文 · 日本語 · 한국어
 
-The interface, labs, clinical cases and all 36 lessons of the Learning Centre are available in all 30 languages
-(right-to-left layout for Arabic and Persian, complex-script shaping for Hindi, Bengali and Thai).
+The language selector supports 30 languages. The new dashboard, plain-language summaries, feedback and
+experiments are written in Turkish and English. Missing translations fall back to English.
 Translations other than Turkish and English are machine-assisted — corrections are welcome (see *Translations* below).
 
 ![Japanese, Arabic, Russian and Hindi](docs/images/languages.png)
 
 ## Contents / İçerik
+
+### New in 1.2 / 1.2 ile gelenler
+
+- Switch between short summaries and full explanations. Each answer comes with an explanation. Retry only
+  the questions you missed or restart the full quiz. The mixed exam records your first round.
+- Earn up to nine badges and reach level 20 through quizzes, case stars, lab tasks and five new experiments.
+  Progress stays on the device. Repeating a score earns no extra XP. Existing best scores count automatically.
+- In the Experiment Studio, adjust a beam, tune the proton range, improve a CT slice, measure statistical
+  uncertainty or choose an attenuator. Open the related lesson or 3D lab from the result panel.
+
+**İlk deneme** için Deney Atölyesi'nde BT kesitini aç. Projeksiyon sayısını artırıp iki kesitteki çizgileri
+karşılaştır. Hedefe ulaştığında 25 XP kazanırsın. Ana ekrandaki kupaya dokunarak rozetlerini görebilirsin.
+Öğrenme Merkezi'nde kolay ve tam anlatım arasında geçiş yapabilir, yanlış yanıtladığın soruları tekrar çözebilirsin.
+
+![Experiment Studio](docs/images/studio.png)
+
+The new experiments use selected models and numerical data from MedPhys Sim. The
+[reproduction guide](Tools/sim_lab/README.md) describes each calculation, its limits and the Python reference data.
 
 ### Learning Centre / Öğrenme Merkezi
 8 topics and 36 lessons, from the atom to radiotherapy: radiation physics, dosimetry & radiobiology, X-ray imaging,
@@ -91,6 +107,10 @@ ICRP 103, BJR Suppl. 25 typical PDDs, literature T1/T2 values (e.g. Stanisz 2005
 1. Install **Unity 6000.6.2f1** (with Windows Build Support; Android Build Support for the APK).
 2. Open this folder in Unity Hub. The first import takes a few minutes.
 3. Menu **MedPhys → Build Windows** / **Build Android APK** (outputs go to `Builds/`).
+
+For the curriculum, reward and numerical checks, run **MedPhys → Validate learning and experiments**
+or `python Bridge/batch.py MedPhysLearnTest.ValidateAll --nographics`. The Windows and APK build commands also
+run these checks. Screenshot runs with `-mpShot` use a temporary learning profile.
 
 A Google Play bundle (`MedPhysBuild.BuildAndroidAppBundle`) reads its signing key from the environment variables
 `MP_ANDROID_KEYSTORE`, `MP_ANDROID_KEYSTORE_PASS`, `MP_ANDROID_KEY_ALIAS` and `MP_ANDROID_KEY_PASS`; no signing

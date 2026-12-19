@@ -15,6 +15,8 @@
 @term DRL || DRL :: Tanısal referans düzeyi; ulusal dağılımın 75. persentili. Sınır değil, optimizasyon aracıdır. || Diagnostic reference level: the 75th percentile of the national distribution. An optimisation tool, not a limit.
 
 @lesson tube | X-ışını tüpü ve spektrum | The X-ray tube and spectrum | 10
+~ Röntgen tüpünde ısıtılmış katottan çıkan elektronlar yüksek gerilimle (kVp) hızlandırılıp tungsten anoda çarptırılır. Enerjilerinin yalnızca ~%1'i X-ışınına, geri kalanı ısıya dönüşür. || In an X-ray tube, electrons from a heated cathode are accelerated by a high voltage (kVp) and hit a tungsten anode. Only about 1 % of their energy becomes X-rays; the rest becomes heat.
+~ İki düğme her şeyi belirler: kVp ışının ne kadar delici olduğunu (enerji), mAs ise kaç foton üretildiğini (miktar) ayarlar. || Two knobs control everything: kVp sets how penetrating the beam is (energy), and mAs sets how many photons are produced (quantity).
 ## Tüpün yapısı || Tube construction
 Isıtılan tungsten flamandan (katot) termiyonik yayınımla elektronlar çıkar ve kVp gerilimiyle anoda doğru hızlanır. Anoda çarpan elektronların enerjisinin yalnızca ~%1'i X-ışınına dönüşür; geri kalanı ısıdır. Bu yüzden anot döner ve yüksek ısı kapasitelidir. || Electrons leave a heated tungsten filament (cathode) by thermionic emission and are accelerated towards the anode by the kVp. Only ~1 % of their energy becomes X-rays; the rest is heat, which is why the anode rotates and has a large heat capacity.
 $ η ≈ 1.1×10⁻⁹ · Z · V    (tungsten Z = 74, V = 100 kV → η ≈ %0.8) || η ≈ 1.1×10⁻⁹ · Z · V    (tungsten Z = 74, V = 100 kV → η ≈ 0.8 %)
@@ -43,6 +45,8 @@ Spektrum iki bileşenden oluşur. Sürekli frenleme ışınımı (bremsstrahlung
 = Filtre düşük enerjili fotonları ayıklar, ortalama enerji ve dolayısıyla HVL artar. || The filter removes low-energy photons, so the mean energy and hence the HVL increase.
 
 @lesson image | Görüntü oluşumu: kontrast, saçılma ve grid | Image formation: contrast, scatter and grids | 11
+~ Röntgen görüntüsü bir gölgedir: kemik gibi çok soğuran yapılar az foton geçirir ve beyaz, akciğer gibi az soğuranlar ise koyu görünür. Bu farka kontrast denir. || An X-ray image is a shadow: strongly absorbing structures like bone let few photons through and look white, while weakly absorbing ones like lung look dark. That difference is called contrast.
+~ Hastanın içinde saçılan fotonlar gölgeyi bulanıklaştırır; grid bu saçılmayı süzer ama dozu artırır. Foton sayısı azsa görüntü karıncalı (gürültülü) olur. || Photons scattered inside the patient blur the shadow; a grid filters out this scatter but raises the dose. With too few photons the image becomes grainy (noisy).
 ## Konu kontrastı || Subject contrast
 Görüntüdeki kontrast, yan yana iki yoldan geçen fotonların zayıflama farkından doğar. Kemiğin yumuşak dokudan farkı düşük enerjide (fotoelektrik baskın) büyük, yüksek enerjide (Compton baskın) küçüktür. Bu yüzden mamografi 25–32 kVp, göğüs grafisi 110–125 kVp kullanır. || Image contrast arises from the attenuation difference between neighbouring paths. Bone differs strongly from soft tissue at low energy (photoelectric-dominated) and weakly at high energy (Compton-dominated) — hence 25–32 kVp for mammography and 110–125 kVp for chest radiography.
 ## Saçılma ve grid || Scatter and grids
@@ -73,6 +77,8 @@ Fotonlar Poisson istatistiğine uyar: N foton için gürültü √N'dir, SNR ~ �
 
 @lesson ei | Pozlama indeksi ve hasta dozu | Exposure index and patient dose | 10
 @case emir
+~ Dijital dedektörler az ya da fazla dozu otomatik olarak dengeleyip hep "güzel" bir görüntü gösterir; bu yüzden dozu görüntüye bakarak anlayamazsın. Pozlama indeksi (EI) dedektöre ulaşan dozu, sapma indeksi (DI) bunun hedeften ne kadar uzak olduğunu söyler. || Digital detectors automatically compensate for too little or too much dose and always show a "nice" image, so you cannot judge the dose by looking at it. The exposure index (EI) reports the dose reaching the detector, and the deviation index (DI) how far that is from the target.
+~ Hasta dozu ESAK ve DAP ile izlenir ve ulusal tanısal referans düzeyleriyle (DRL) karşılaştırılır. DRL bir sınır değil, "optimize etme zamanı" uyarısıdır. || Patient dose is tracked with ESAK and DAP and compared with national diagnostic reference levels (DRLs). A DRL is not a limit but a "time to optimise" signal.
 ## Neden EI? || Why EI?
 Film döneminde fazla doz görüntüyü karartırdı, bu yüzden hemen fark edilirdi. Dijital sistemler pencere/seviyeyi otomatik ayarlar ve aşırı ışınlanmış görüntü bile "güzel" görünür. Bu doz sürüklenmesi (dose creep) riskini önlemek için IEC 62494-1 standardı pozlama indeksini (EI) tanımlar. EI, dedektöre ulaşan hava kermasıyla orantılıdır: EI = 100 × K (µGy). || In the film era excess dose blackened the image and was noticed at once. Digital systems auto-window, so even an overexposed image looks "nice": the risk of dose creep. IEC 62494-1 therefore defines the exposure index (EI), proportional to the air kerma at the detector: EI = 100 × K (µGy).
 $ DI = 10 · log₁₀(EI / EI_T)
@@ -95,6 +101,8 @@ Sapma indeksi (DI), EI'nin hedef değerden sapmasını gösterir. DI = 0 hedefte
 = DI negatifse dedektör dozu hedefin altındadır (−2 ≈ %37 eksik). Kuantum gürültüsü tanıyı zorlaştırabilir. || A negative DI means the detector dose is below target (−2 ≈ 37 % low), and quantum noise may impair the diagnosis.
 
 @lesson fluoro | Floroskopi ve mamografi | Fluoroscopy and mammography | 10
+~ Floroskopi röntgenin canlı videosudur: doz hızı düşüktür ama çekim uzun sürebildiği için toplam doz yüksek olabilir. Süreyi kısaltmak, kolimasyon ve puls modu dozu azaltır. || Fluoroscopy is live X-ray video: the dose rate is low, but because it can run for a long time the total dose can be high. Shorter time, collimation and pulsed mode reduce it.
+~ Mamografi, meme dokusundaki çok küçük farkları görmek için düşük gerilim (25–32 kVp) ve özel anot/filtre çiftleri kullanır; memenin sıkıştırılması hem görüntüyü netleştirir hem dozu azaltır. || Mammography uses a low voltage (25–32 kVp) and special anode/filter pairs to see tiny differences in breast tissue; compressing the breast both sharpens the image and lowers the dose.
 ## Floroskopi || Fluoroscopy
 Floroskopi gerçek zamanlı görüntüleme yapar (görüntü yükselticisi veya düz panel). Otomatik parlaklık kontrolü (ABC), hasta kalınlaştıkça kVp ve mA'yı artırır. Toplam doz, doz hızının süreyle çarpımıdır. Uzun girişimsel işlemlerde cilt dozu deterministik eşikleri aşabilir: geçici eritem ~2 Gy, epilasyon ~3 Gy, ciddi hasar > 10–15 Gy. || Fluoroscopy images in real time (image intensifier or flat panel). Automatic brightness control (ABC) raises kVp and mA as the patient gets thicker. The total dose is dose rate × time, and in long interventions the skin dose can exceed deterministic thresholds: transient erythema ~2 Gy, epilation ~3 Gy, serious injury > 10–15 Gy.
 * Darbeli (pulsed) floroskopi ve düşük kare hızı (ör. 7.5 kare/s) dozu orantılı olarak azaltır. || Pulsed fluoroscopy and low frame rates (e.g. 7.5 fps) cut the dose proportionally.

@@ -21,7 +21,7 @@ public static class MedPhysBuild
         CreateMainScene();
         PlayerSettings.productName = "MedPhys Lab";
         PlayerSettings.companyName = "MedPhysLab";
-        PlayerSettings.bundleVersion = "1.1.1";
+        PlayerSettings.bundleVersion = "1.2.0";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.medphyslab.simulator");
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "com.medphyslab.simulator");
         PlayerSettings.runInBackground = true;
@@ -40,7 +40,7 @@ public static class MedPhysBuild
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
-        PlayerSettings.Android.bundleVersionCode = 3;
+        PlayerSettings.Android.bundleVersionCode = 4;
         // Unity 6.6 crashes while patching the Windows .exe icon, so the default icon is only set for Android builds
         PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new Texture2D[0], IconKind.Any);
         AssetDatabase.SaveAssets();
@@ -79,6 +79,7 @@ public static class MedPhysBuild
     [MenuItem("MedPhys/Build Windows")]
     public static void BuildWindows()
     {
+        MedPhysLearnTest.ValidateAll();
         // URP strips renderer-feature resources (e.g. SSAO) using the active platform's quality levels
         if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneWindows64)
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64);
@@ -101,6 +102,7 @@ public static class MedPhysBuild
     [MenuItem("MedPhys/Build Android APK")]
     public static void BuildAndroid()
     {
+        MedPhysLearnTest.ValidateAll();
         if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
         SetupProject();

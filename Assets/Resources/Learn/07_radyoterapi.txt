@@ -13,6 +13,8 @@
 @term IGRT || IGRT :: Görüntü kılavuzluğunda radyoterapi: her fraksiyon öncesi kV/CBCT ile hasta konumunu doğrulama. || Image-guided radiotherapy: verifying the patient position with kV/CBCT before each fraction.
 
 @lesson linac | Lineer hızlandırıcı | The linear accelerator | 10
+~ Lineer hızlandırıcı (linak), elektronları mikrodalgalarla neredeyse ışık hızına çıkarır. Elektronlar doğrudan kullanılabilir ya da bir hedefe çarptırılarak yüksek enerjili (MV) X-ışınları üretilir. || A linear accelerator (linac) uses microwaves to speed electrons up to nearly the speed of light. The electrons can be used directly or smashed into a target to make high-energy (MV) X-rays.
+~ MV fotonlar derine işler ve cildi korur: doz yüzeyde düşüktür, 6 MV'de yaklaşık 1.5 cm derinlikte en yüksek değerine ulaşır. Çok yapraklı kolimatör (MLC) ışını tümörün şekline göre biçimlendirir. || MV photons penetrate deeply and spare the skin: the dose is low at the surface and peaks at about 1.5 cm depth for 6 MV. A multileaf collimator (MLC) shapes the beam to the tumour.
 ## Elektronlardan fotonlara || From electrons to photons
 Elektron tabancasından çıkan elektronlar, S-bant (~3 GHz) mikrodalgalarla beslenen bir dalga kılavuzunda MeV enerjilere hızlandırılır. Bükme mıknatısı demeti hedefe yönlendirir. Foton modunda yüksek Z'li bir hedefte frenleme ışınımı üretilir ve düzleştirici filtre demeti düzgünleştirir. Elektron modunda hedef çekilir ve saçıcı folyo dar elektron demetini genişletir. || Electrons from the gun are accelerated to MeV energies in a waveguide fed by S-band (~3 GHz) microwaves; a bending magnet steers them onto the target. In photon mode a high-Z target produces bremsstrahlung and a flattening filter evens out the beam; in electron mode the target is withdrawn and a scattering foil spreads the narrow electron beam.
 * <b>Monitör odaları:</b> çıkışı (MU) ve demet simetrisini sürekli ölçer; çift ve bağımsız olarak çalışır. || <b>Monitor chambers:</b> continuously measure the output (MU) and beam symmetry; they are dual and independent.
@@ -33,6 +35,8 @@ Elektron tabancasından çıkan elektronlar, S-bant (~3 GHz) mikrodalgalarla bes
 
 @lesson depthdose | Derin doz ve MU hesabı | Depth dose and MU calculation | 12
 @case ayse
+~ Yüzde derin doz (PDD), dozun derinlikle nasıl değiştiğini gösterir: foton ışınında doz önce yükselir (build-up), sonra yavaşça azalır; elektron ışınında belirli bir derinlikten sonra hızla düşer. || The percentage depth dose (PDD) shows how dose changes with depth: in a photon beam it first rises (build-up) and then slowly falls; in an electron beam it drops sharply beyond a certain depth.
+~ MU (monitör birimi), makineye "ne kadar ışınla" komutudur. Reçete edilen dozu verecek MU; kalibrasyon, alan boyutu ve derinlik düzeltmeleriyle hesaplanır. || The MU (monitor unit) is the instruction telling the machine "how much to irradiate". The MU that delivers the prescribed dose is calculated from the calibration plus field-size and depth corrections.
 ## PDD ve onu etkileyenler || PDD and what affects it
 Yüzde derin doz (PDD), sabit SSD'de merkez eksende dozun derinlikle değişimidir. Enerji arttıkça PDD artar. Alan büyüdükçe saçılma katkısı artar ve PDD yükselir. SSD büyüdükçe ters kare etkisi azalır ve PDD yükselir (Mayneord F faktörü). || The percentage depth dose (PDD) is the change of central-axis dose with depth at fixed SSD. PDD rises with energy, with field size (more scatter) and with SSD (weaker inverse-square effect — the Mayneord F factor).
 %fig pdd
@@ -59,6 +63,8 @@ Elektronların dozu belirli bir derinlikten sonra hızla düşer. Bu yüzden yü
 
 @lesson planning | Tedavi planlama: hacimler, IMRT/VMAT ve DVH | Treatment planning: volumes, IMRT/VMAT and DVH | 12
 @case hasan
+~ Tedavi planlaması hacimleri çizmekle başlar: görünen tümör (GTV), mikroskobik yayılım (CTV) ve kurulum belirsizliği için pay (PTV). Çevredeki sağlıklı organlar da işaretlenir. || Treatment planning starts by drawing volumes: the visible tumour (GTV), its microscopic spread (CTV) and a margin for set-up uncertainty (PTV). The healthy organs around them are outlined too.
+~ IMRT/VMAT ışının şiddetini değiştirerek dozu tümörün çevresine "sarar". Doz-hacim histogramı (DVH), hedefin yeterli doz alıp almadığını ve organların sınırlar içinde kalıp kalmadığını tek bakışta gösterir. || IMRT/VMAT varies the beam intensity to "wrap" the dose around the tumour. The dose–volume histogram (DVH) shows at a glance whether the target is covered and whether the organs stay within their limits.
 ## ICRU hacimleri || ICRU volumes
 * <b>GTV:</b> görülebilen tümör. <b>CTV:</b> GTV + mikroskobik yayılım. <b>ITV:</b> CTV + iç hareket (ör. solunum). || <b>GTV:</b> visible tumour. <b>CTV:</b> GTV + microscopic spread. <b>ITV:</b> CTV + internal motion (e.g. breathing).
 * <b>PTV:</b> CTV/ITV + kurulum belirsizliği marjı. Reçete dozu PTV'ye verilir. || <b>PTV:</b> CTV/ITV + set-up margin; the prescription goes to the PTV.
@@ -87,6 +93,8 @@ Kümülatif DVH, bir yapının hacminin hangi yüzdesinin en az D dozunu aldığ
 = V20 ≤ %30–35 ve ortalama akciğer dozu ≤ 20–23 Gy ile semptomatik pnömoni riski < %20 tutulur. || V20 ≤ 30–35 % and mean lung dose ≤ 20–23 Gy keep symptomatic pneumonitis risk below 20 %.
 
 @lesson protons | Proton tedavisi ve Bragg piki | Proton therapy and the Bragg peak | 10
+~ Protonlar dozlarının çoğunu Bragg pikinde bırakır ve ötesine neredeyse hiç doz vermez; böylece tümörün arkasındaki dokular korunur. Farklı enerjiler üst üste bindirilerek tümörü kaplayan yayılmış Bragg piki (SOBP) elde edilir. || Protons drop most of their dose in the Bragg peak and almost none beyond it, which spares the tissue behind the tumour. Stacking different energies gives a spread-out Bragg peak (SOBP) that covers the tumour.
+~ Dezavantajı: menzil birkaç milimetre şaşarsa pik tümörün dışına düşebilir. Bu yüzden menzil belirsizliği için pay bırakılır ve planlar dayanıklı (robust) hazırlanır. || The catch: if the range is off by a few millimetres the peak can miss the tumour. That is why margins are added for range uncertainty and plans are made robust.
 ## Neden proton? || Why protons?
 Protonlar dozlarının çoğunu Bragg pikinde bırakır ve ardından neredeyse hiç doz vermez. Fotonlarda ise hedefin arkasında da önemli doz (çıkış dozu) vardır. Bu yüzden proton tedavisi, özellikle çocuklarda ve kritik organlara yakın tümörlerde (göz, kafa tabanı, omurga) integral dozu belirgin azaltır. || Protons deliver most of their dose in the Bragg peak and almost none beyond it, whereas photons also deposit substantial exit dose behind the target. Proton therapy therefore cuts the integral dose markedly, especially in children and for tumours near critical organs (eye, skull base, spine).
 %fig bragg
@@ -106,6 +114,8 @@ Klinikte proton dozları sabit RBE = 1.1 ile Gy(RBE) olarak reçete edilir. Ger�
 = Gy(RBE) = 1.1 × fiziksel doz. ICRP'nin korunma amaçlı w_R = 2 değeri ile karıştırılmamalıdır. || Gy(RBE) = 1.1 × physical dose; not to be confused with ICRP's protection weighting factor w_R = 2.
 
 @lesson brachyqa | Brakiterapi ve kalite güvence | Brachytherapy and quality assurance | 11
+~ Brakiterapide radyoaktif kaynak tümörün içine ya da hemen yanına yerleştirilir. Ters kare yasası sayesinde doz kaynağın yakınında çok yüksek, biraz uzakta ise hızla düşüktür. || In brachytherapy the radioactive source is placed inside or right next to the tumour. Thanks to the inverse square law the dose is very high close to the source and falls quickly a little further away.
+~ Kalite güvence, makinenin ve planın her gün doğru çalıştığından emin olmaktır: günlük, aylık ve yıllık testler ile bağımsız MU kontrolü. Tek bir hata birçok hastayı etkileyebilir. || Quality assurance means making sure the machine and the plan are right every day: daily, monthly and annual tests plus independent MU checks. A single error can affect many patients.
 ## Brakiterapi || Brachytherapy
 Brakiterapide kaynak tümörün içine veya yakınına yerleştirilir. Doz kaynaktan uzaklaştıkça ters kare yasasıyla hızla düşer. Bu yüzden hedefte yüksek doz verilirken çevredeki dokular korunur. HDR tedavide Ir-192 kullanılır (T½ 73.8 gün, ortalama ~380 keV, ~370 GBq), uzaktan yüklemeli cihazla uygulanır. Kalıcı LDR tohumlarda I-125 (T½ 59 gün, 27–35 keV) veya Pd-103 kullanılır. || In brachytherapy the source is placed inside or next to the tumour. Dose falls steeply with distance (inverse square), giving a high target dose while sparing surrounding tissue. HDR uses Ir-192 (T½ 73.8 days, mean ~380 keV, ~370 GBq) in a remote afterloader; permanent LDR seeds use I-125 (T½ 59 days, 27–35 keV) or Pd-103.
 $ Ḋ(r, θ) = S_K · Λ · [G(r, θ)/G(r₀, θ₀)] · g(r) · F(r, θ)       (AAPM TG-43)

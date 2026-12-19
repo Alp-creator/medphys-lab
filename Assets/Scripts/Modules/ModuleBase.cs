@@ -81,7 +81,7 @@ namespace MedPhys.Modules
             Top = new VisualElement(); Top.AddToClassList("mp-topbar");
             var back = UIKit.Button(Top, "←", () => App.Open("hub"), "mp-btn-icon");
             back.tooltip = T("Ana menü", "Main menu");
-            var title = new Label(Title); title.AddToClassList("mp-title"); Top.Add(title);
+            var title = new Label(Title); title.AddToClassList("mp-title"); title.style.flexShrink = 1; Top.Add(title);
             var sub = new Label(Subtitle); sub.AddToClassList("mp-subtitle"); Top.Add(sub);
             if (App.SmallScreen) sub.style.display = DisplayStyle.None;
             var sp = new VisualElement(); sp.AddToClassList("mp-spacer"); Top.Add(sp);
@@ -157,7 +157,7 @@ namespace MedPhys.Modules
         {
             if (!Progress.Complete(Id, id)) return;
             foreach (var t in Tasks)
-                if (t.id == id) App.Toast("✓ " + T("Görev tamamlandı: ", "Task complete: ") + T(t.tr, t.en));
+                if (t.id == id) App.Toast("✓  +" + Learn.Rewards.TaskXp + " XP   ·   " + T(t.tr, t.en));
             RefreshTasks();
         }
 
@@ -178,6 +178,24 @@ namespace MedPhys.Modules
             UIKit.Button(head, "×", CloseModal, "mp-btn-icon");
             box.Add(head);
             var sv = new ScrollView(ScrollViewMode.Vertical); sv.style.flexGrow = 1;
+            if (Id == "ct" || Id == "therapy" || Id == "protection" || Id == "xray")
+            {
+                var studio = UIKit.Section(sv.contentContainer, T("Deney Atölyesi", "Experiment Studio"));
+                var experiments = UIKit.ButtonRow(studio);
+                void Demo(string key, string tr, string en) =>
+                    UIKit.Button(experiments, T(tr, en) + "  →", () => PhysicsLabModule.OpenExperiment(key));
+                if (Id == "ct") Demo("ct", "BT görüntüsünü iyileştir", "Improve a CT image");
+                if (Id == "therapy")
+                {
+                    Demo("dose", "Derin dozu değiştir", "Explore depth dose");
+                    Demo("proton", "Proton menzilini ayarla", "Tune the proton range");
+                }
+                if (Id == "xray" || Id == "protection")
+                {
+                    Demo("atten", "Zayıflamayı ölç", "Measure attenuation");
+                    Demo("mc", "Monte Carlo ile karşılaştır", "Compare with Monte Carlo");
+                }
+            }
             BuildLearn(sv.contentContainer);
             box.Add(sv);
             modal.Add(box);
@@ -291,7 +309,7 @@ namespace MedPhys.Modules
             Top.Insert(sp != null ? Top.IndexOf(sp) + 1 : Top.childCount, partsBtn);
             // shown the first time a learner opens the lab, afterwards as they left it
             string key = "parts_" + Id;
-            SetParts(PlayerPrefs.GetInt(key, 1) == 1);
+            SetParts(ProgressPrefs.GetInt(key, 1) == 1);
         }
 
         protected bool PartsShown => partsOn;
@@ -299,7 +317,7 @@ namespace MedPhys.Modules
         protected void SetParts(bool on)
         {
             partsOn = on;
-            PlayerPrefs.SetInt("parts_" + Id, on ? 1 : 0);
+            ProgressPrefs.SetInt("parts_" + Id, on ? 1 : 0);
             if (!on) foreach (var c in callouts) { c.Visible = false; c.Box.style.display = DisplayStyle.None; }
             calloutLayer?.MarkDirtyRepaint();
             partsBtn?.EnableInClassList("mp-btn-on", on);
